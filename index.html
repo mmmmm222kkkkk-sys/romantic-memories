@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>حكايتنا ❤️ | روما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- الخلفية المتحركة (قلوب عائمة) -->
+  <div id="hearts-bg" class="hearts-bg" aria-hidden="true"></div>
+
+  <!-- أوفرلاي وضع الكارت الخامس: بحبك -->
+  <div id="multilang-overlay" class="multilang-overlay hidden" aria-hidden="true">
+    <div id="multilang-stream" class="multilang-stream"></div>
+    <div class="multilang-center">
+      <div class="multilang-badge">🌍❤️</div>
+      <h2>بحبك بكل لغات العالم</h2>
+      <p>مهما اختلفت اللغات.. قلبي دايمًا بينطق اسمك ❤️</p>
+      <div class="beating-heart" aria-label="قلب ينبض">❤️</div>
+      <button id="close-multilang" class="btn-glass"><span aria-hidden="true">↩</span> رجوع للصفحة</button>
+    </div>
+  </div>
+
+  <!-- 1) شاشة التحميل (Preloader) -->
+  <div id="preloader" class="preloader">
+    <div class="glass-card preloader-card">
+      <div class="spinner-wrap">
+        <div class="gradient-spinner"></div>
+        <div class="spinner-heart">❤️</div>
+      </div>
+      <p id="preloader-text" class="preloader-text">جاري التحميل</p>
+      <div class="loading-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) شاشة الدخول (Password Screen) -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="glass-card login-card">
+      <div class="avatar-ring">
+        <img src="assets/hero.jpeg" alt="صورة البداية" />
+      </div>
+      <h1 class="login-title">جاهزة 🤔</h1>
+      <p class="login-subtitle">كل اللي هنا هيفضل بيني وبينك طول العمر ❤️</p>
+      <form id="login-form" class="login-form" autocomplete="off">
+        <input
+          type="password"
+          id="password-input"
+          class="password-input"
+          placeholder="اكتبي الباسورد هنا..."
+          inputmode="numeric"
+        />
+        <p id="login-error" class="login-error" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">يلا بسرعة افتحي 😅❤️</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي للموقع -->
+  <main id="main-content" class="main-content hidden">
+    <!-- 3) القسم الرئيسي (Hero) بالصورة الرئيسية -->
+    <section class="hero-section">
+      <div class="hero-bg" style="background-image: url('assets/hero.jpeg');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge">بحبك ❤️✨</span>
+        <h1 class="hero-name">روما</h1>
+        <p class="hero-quote">يوم ما عرفنا بعض كان يوم ولادتي ❤️</p>
+        <div class="hero-date-card">
+          <span>أول مرة اتقابلنا ❤️</span>
+          <span class="date-pill">📅 2026-12-04</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) عدّاد الوقت المباشر -->
+    <section class="section counter-section">
+      <h2 class="section-title">بداية عمري معاكي ❤️</h2>
+      <p class="section-sub">هيفضل شغال طول ما احنا مع بعض 🕒</p>
+      <div class="counter-grid">
+        <div class="glass-card counter-box">
+          <span id="c-years">0</span>
+          <label>سنة</label>
+        </div>
+        <div class="glass-card counter-box">
+          <span id="c-months">0</span>
+          <label>شهر</label>
+        </div>
+        <div class="glass-card counter-box">
+          <span id="c-days">0</span>
+          <label>يوم</label>
+        </div>
+        <div class="glass-card counter-box">
+          <span id="c-hours">0</span>
+          <label>ساعة</label>
+        </div>
+        <div class="glass-card counter-box">
+          <span id="c-minutes">0</span>
+          <label>دقيقة</label>
+        </div>
+        <div class="glass-card counter-box">
+          <span id="c-seconds">0</span>
+          <label>ثانية</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) قسم التفاعل السريع -->
+    <section class="section stop-section">
+      <h2 class="section-title">اقفي هنا شوية متجريش يا اوزعتي 😂❤️</h2>
+      <div class="pill-buttons">
+        <button class="pill-btn" data-msg="بحبك قد الدنيا وما فيها ❤️">
+          <span class="pill-icon">💖</span>
+          <span>بحبك</span>
+        </button>
+        <button class="pill-btn" data-msg="بموت فيكي وبموت في ضحكتك 🥺❤️">
+          <span class="pill-icon">🔥</span>
+          <span>بموت فيكي</span>
+        </button>
+        <button class="pill-btn" data-msg="بعشقك يا أجمل حاجة في حياتي ✨❤️">
+          <span class="pill-icon">👑</span>
+          <span>بعشقك</span>
+        </button>
+      </div>
+      <p id="pill-feedback" class="pill-feedback"></p>
+    </section>
+
+    <!-- 4) كروت القلب التفاعلية (1..4 + الكارت الخامس بالعرض) -->
+    <section class="section cards-section">
+      <h2 class="section-title">دوسي على الكروت ❤️😉</h2>
+      <div class="cards-grid">
+        <div class="flip-card" data-reveal="محبتش">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-card">أول كارت اهووووو 🥰😅</div>
+            <div class="flip-back glass-card">محبتش</div>
+          </div>
+        </div>
+        <div class="flip-card" data-reveal="ولا بحب">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-card">التاني</div>
+            <div class="flip-back glass-card">ولا بحب</div>
+          </div>
+        </div>
+        <div class="flip-card" data-reveal="ولا هحب حد">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-card">الثالث</div>
+            <div class="flip-back glass-card">ولا هحب حد</div>
+          </div>
+        </div>
+        <div class="flip-card" data-reveal="زي ما حبيتك يا اجمل حاجة ف حياتي ❤️">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-card">الرابع</div>
+            <div class="flip-back glass-card">زي ما حبيتك يا اجمل حاجة ف حياتي ❤️</div>
+          </div>
+        </div>
+        <!-- الكارت الخامس بالعرض أسفلهم -->
+        <div class="flip-card flip-card-wide" id="card-five">
+          <div class="flip-card-inner">
+            <div class="flip-front glass-card" id="card-five-front">
+              <span>الخامس</span>
+              <small>دوسي هنا لمفاجأة تانية ✨</small>
+            </div>
+            <div class="flip-back glass-card">بحبك بكل لغات العالم 🌍❤️</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) معرض الصور: حياتي باختصار -->
+    <section class="section gallery-section">
+      <h2 class="section-title">حياتي باختصار 👇</h2>
+      <div class="gallery-feed">
+        <article class="glass-card gallery-item">
+          <img src="assets/hero.jpeg" alt="بحبك يا نور عيني" loading="lazy" />
+          <p class="caption">بحبك يا نور عيني ❤️</p>
+        </article>
+        <article class="glass-card gallery-item">
+          <img src="assets/gallery2.jpeg" alt="بدمنك ي اوزعتي" loading="lazy" />
+          <p class="caption">بدمنك ي اوزعتي ❤️🐣</p>
+        </article>
+        <article class="glass-card gallery-item">
+          <img src="assets/gallery3.jpeg" alt="يا نهار أبيض على الحلاوة دي" loading="lazy" />
+          <p class="caption">يا نهار أبيض على الحلاوة دي 😭❤️</p>
+        </article>
+        <article class="glass-card gallery-item">
+          <img src="assets/gallery4.png" alt="يا جمال الحب" loading="lazy" />
+          <p class="caption">يا جمال الحب لما يكون انتي طرفه التاني ❤️</p>
+        </article>
+        <article class="glass-card gallery-item">
+          <img src="assets/gallery5.jpeg" alt="حته مارشميلو" loading="lazy" />
+          <p class="caption">يخربيت جمال خدودك حته مارشميلو 🍭😉</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9) أزرار الفيديو -->
+    <section class="section video-trigger-section">
+      <p class="hint-arrow">دوسي هنا 👇</p>
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
+        <button id="open-video-btn-1" class="btn-childish">
+          بعشق روحك الطفوليه 🐣❤️
+        </button>
+        <button id="open-video-btn-2" class="btn-childish">
+          هنا حياتي كلها 🌍❤️
+        </button>
+      </div>
+    </section>
+
+    <!-- 10) زر الرسالة النهائية (روما) -->
+    <section class="section final-section">
+      <button id="open-letter-btn" class="btn-final">
+        لسه مخلصتش دوسي هنا 🔒😅❤️
+      </button>
+    </section>
+  </main>
+
+  <!-- مشغل الأغنية العائم (6) -->
+  <div id="audio-player" class="audio-player hidden">
+    <img src="assets/hero.jpeg" alt="أغنيتنا" class="audio-cover" />
+    <div class="audio-info">
+      <div class="audio-title">أغنيتنا ❤️</div>
+      <div id="audio-status" class="audio-status">تشتغل الآن</div>
+    </div>
+    <button id="audio-toggle" class="audio-toggle" aria-label="تشغيل أو إيقاف">⏸️</button>
+    <audio id="bg-music" loop preload="auto">
+      <source src="assets/song.mp3" type="audio/mpeg" />
+      <source src="assets/song.mpeg" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- نافذة الفيديو الأول -->
+  <div id="video-modal-1" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card video-modal-card">
+      <h3 class="modal-title">بعشق روحك الطفوليه 🐣❤️</h3>
+      <div class="video-wrapper">
+        <video id="special-video-1" controls playsinline webkit-playsinline preload="metadata" poster="assets/hero.jpeg" style="width:100%; border-radius:14px;">
+          <source src="assets/video1.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+      <button id="close-video-btn-1" class="btn-glass">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- نافذة الفيديو الثاني -->
+  <div id="video-modal-2" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card video-modal-card">
+      <h3 class="modal-title">هنا حياتي كلها 🌍❤️</h3>
+      <div class="video-wrapper">
+        <video id="special-video-2" controls playsinline webkit-playsinline preload="metadata" poster="assets/hero.jpeg" style="width:100%; border-radius:14px;">
+          <source src="assets/video2.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+      <button id="close-video-btn-2" class="btn-glass">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- نافذة الرسالة النهائية (روما) -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card letter-modal-card">
+      <div class="envelope-icon">💌</div>
+      <p class="note-tag">A NOTE FROM THE HEART</p>
+      <h3 class="letter-name">روما</h3>
+      <p id="typewriter-text" class="letter-body"></p>
+      <p class="letter-sign">With love, always ♡</p>
+      <button id="close-letter-btn" class="btn-glass">إغلاق</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
